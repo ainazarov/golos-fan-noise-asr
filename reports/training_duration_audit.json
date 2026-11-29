@@ -1,0 +1,35 @@
+{
+  "max_duration": 10,
+  "min_duration": 0.3,
+  "splits": {
+    "train": {
+      "recordings": 1078912,
+      "hours": 1169.8961037152214
+    },
+    "train_sova": {
+      "recordings": 195699,
+      "hours": 256.4760449999782
+    },
+    "train_mixed": {
+      "recordings": 1274611,
+      "hours": 1426.3721487146647
+    }
+  },
+  "source_manifests": {
+    "train": {
+      "path": "/tf/ai_nazarov/proj1/data/train.jsonl",
+      "sha256": "a09a1c954e8164142fbbc665c59c4072ed6c13b84437eb86039ee494a3664915",
+      "recordings": 1091741
+    },
+    "train_sova": {
+      "path": "/tf/ai_nazarov/proj1/data/train_sova.jsonl",
+      "sha256": "7c165ec5548765d4a48132aef69921243f5241f8ea9b91bd7ac8c945ab5cc1be",
+      "recordings": 200147
+    },
+    "train_mixed": {
+      "path": "/tf/ai_nazarov/proj1/data/train_mixed.jsonl",
+      "sha256": "7de6dedd9c8badb3e2382f24919a75f6ccb7bedde757fd973029df3767ef1f04",
+      "recordings": 1291888
+    }
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "generated_utc": "2026-11-28T15:12:16.915300+00:00",
+  "experiment": "/tf/ai_nazarov/proj1/logs/experiment_20261120T095814101162Z.json",
+  "checkpoints": {
+    "mixed": {
+      "path": "/tf/ai_nazarov/proj1/runs/mixed_20261121T233847Z/checkpoints/epoch=24-step=497900.ckpt",
+      "sha256": "a3f15623b9480bfd850ff6f016f8d938d84f0d4058738612b262db62a20dd50e",
+      "epoch": 25
+    },
+    "noise": {
+      "path": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=04-step=99580.ckpt",
+      "sha256": "e877c6e02fb1267b9281f4f2508cc43a281927d43dadc1c9d8164947ccd2f063",
+      "epoch": 5
+    }
+  },
+  "decoder": "TDT",
+  "domains_per_condition": {
+    "crowd": 9994,
+    "farfield": 1916,
+    "sova": 1477
+  },
+  "conditions": {
+    "Clean": {
+      "pooled": {
+        "mixed": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 3302,
+          "deletions": 532,
+          "insertions": 605,
+          "hypothesis_words": 72592,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 234,
+          "word_errors": 4439,
+          "wer_percent": 6.12115445607358
+        },
+        "noise": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 3296,
+          "deletions": 529,
+          "insertions": 638,
+          "hypothesis_words": 72628,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 245,
+          "word_errors": 4463,
+          "wer_percent": 6.154249231235952
+        },
+        "absolute_reduction_pp": -0.0330947751623718,
+        "relative_reduction_percent": -0.5406623113313902
+      },
+      "domains": {
+        "crowd": {
+          "mixed": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 1550,
+            "deletions": 232,
+            "insertions": 425,
+            "hypothesis_words": 50587,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 234,
+            "word_errors": 2207,
+            "wer_percent": 4.379489621780371
+          },
+          "noise": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 1524,
+            "deletions": 229,
+            "insertions": 432,
+            "hypothesis_words": 50597,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 245,
+            "word_errors": 2185,
+            "wer_percent": 4.335833630987816
+          },
+          "absolute_reduction_pp": 0.04365599079255489,
+          "relative_reduction_percent": 0.9968282736746765,
+          "manifest_sha256": "12ac3473aa8db0f6a453422e1aa80fd495d6fe66e9258d8cd3068e32a556dfac"
+        },
+        "farfield": {
+          "mixed": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 852,
+            "deletions": 98,
+            "insertions": 90,
+            "hypothesis_words": 8374,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1040,
+            "wer_percent": 12.407539966595085
+          },
+          "noise": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 866,
+            "deletions": 85,
+            "insertions": 104,
+            "hypothesis_words": 8401,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1055,
+            "wer_percent": 12.586494869959436
+          },
+          "absolute_reduction_pp": -0.17895490336435138,
+          "relative_reduction_percent": -1.4423076923076859,
+          "manifest_sha256": "9c2e6c58bf8abefda0e417d6c7f7b451482fda2ca610ee57249b3356cafde4f7"
+        },
+        "sova": {
+          "mixed": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 900,
+            "deletions": 202,
+            "insertions": 90,
+            "hypothesis_words": 13631,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 1192,
+            "wer_percent": 8.673506512406316
+          },
+          "noise": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 906,
+            "deletions": 215,
+            "insertions": 102,
+            "hypothesis_words": 13630,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 1223,
+            "wer_percent": 8.899075893181983
+          },
+          "absolute_reduction_pp": -0.22556938077566713,
+          "relative_reduction_percent": -2.6006711409395917,
+          "manifest_sha256": "43662b363313d75d34415d166a4867b24a7749afeee44f83b8689796913bb83b"
+        }
+      }
+    },
+    "20 dB": {
+      "pooled": {
+        "mixed": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 3964,
+          "deletions": 629,
+          "insertions": 627,
+          "hypothesis_words": 72517,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 230,
+          "word_errors": 5220,
+          "wer_percent": 7.198113597815745
+        },
+        "noise": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 3727,
+          "deletions": 601,
+          "insertions": 652,
+          "hypothesis_words": 72570,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 236,
+          "word_errors": 4980,
+          "wer_percent": 6.867165846192033
+        },
+        "absolute_reduction_pp": 0.3309477516237118,
+        "relative_reduction_percent": 4.597701149425279
+      },
+      "domains": {
+        "crowd": {
+          "mixed": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 1782,
+            "deletions": 247,
+            "insertions": 426,
+            "hypothesis_words": 50573,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 230,
+            "word_errors": 2455,
+            "wer_percent": 4.871611699805532
+          },
+          "noise": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 1720,
+            "deletions": 253,
+            "insertions": 435,
+            "hypothesis_words": 50576,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 236,
+            "word_errors": 2408,
+            "wer_percent": 4.778346628566893
+          },
+          "absolute_reduction_pp": 0.09326507123863959,
+          "relative_reduction_percent": 1.9144602851323842,
+          "manifest_sha256": "36d8760007a9d106971dbded822a8e3e293d735a04c1af089b9031126b2b8d31"
+        },
+        "farfield": {
+          "mixed": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 917,
+            "deletions": 105,
+            "insertions": 94,
+            "hypothesis_words": 8371,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1116,
+            "wer_percent": 13.314244810307802
+          },
+          "noise": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 883,
+            "deletions": 102,
+            "insertions": 103,
+            "hypothesis_words": 8383,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1088,
+            "wer_percent": 12.980195657361012
+          },
+          "absolute_reduction_pp": 0.3340491529467897,
+          "relative_reduction_percent": 2.508960573476695,
+          "manifest_sha256": "f9f950c1bde81ff9ca46c37e2d445fa2d81190b11935aac71328a4bc7e559e86"
+        },
+        "sova": {
+          "mixed": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 1265,
+            "deletions": 277,
+            "insertions": 107,
+            "hypothesis_words": 13573,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 1649,
+            "wer_percent": 11.998835770937932
+          },
+          "noise": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 1124,
+            "deletions": 246,
+            "insertions": 114,
+            "hypothesis_words": 13611,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 1484,
+            "wer_percent": 10.798224550680347
+          },
+          "absolute_reduction_pp": 1.200611220257585,
+          "relative_reduction_percent": 10.00606428138265,
+          "manifest_sha256": "2990b02cc6b786dc16189721c0418ead591eea9f83698d03af6b76549a6efa9d"
+        }
+      }
+    },
+    "10 dB": {
+      "pooled": {
+        "mixed": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 6333,
+          "deletions": 1102,
+          "insertions": 792,
+          "hypothesis_words": 72209,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 215,
+          "word_errors": 8227,
+          "wer_percent": 11.344613135867842
+        },
+        "noise": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 5421,
+          "deletions": 808,
+          "insertions": 802,
+          "hypothesis_words": 72513,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 229,
+          "word_errors": 7031,
+          "wer_percent": 9.695390173609674
+        },
+        "absolute_reduction_pp": 1.6492229622581682,
+        "relative_reduction_percent": 14.537498480612626
+      },
+      "domains": {
+        "crowd": {
+          "mixed": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 2849,
+            "deletions": 470,
+            "insertions": 469,
+            "hypothesis_words": 50393,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 215,
+            "word_errors": 3788,
+            "wer_percent": 7.516767869190777
+          },
+          "noise": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 2440,
+            "deletions": 367,
+            "insertions": 475,
+            "hypothesis_words": 50502,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 229,
+            "word_errors": 3282,
+            "wer_percent": 6.512680080962019
+          },
+          "absolute_reduction_pp": 1.004087788228758,
+          "relative_reduction_percent": 13.357972544878573,
+          "manifest_sha256": "72d2d75f152537660e6c12f1fbebdf28dc162d22d31c36ad8d94defcd708e8fa"
+        },
+        "farfield": {
+          "mixed": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 1292,
+            "deletions": 157,
+            "insertions": 135,
+            "hypothesis_words": 8360,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1584,
+            "wer_percent": 18.89763779527559
+          },
+          "noise": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 1190,
+            "deletions": 116,
+            "insertions": 150,
+            "hypothesis_words": 8416,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1456,
+            "wer_percent": 17.37055595323312
+          },
+          "absolute_reduction_pp": 1.5270818420424703,
+          "relative_reduction_percent": 8.080808080808072,
+          "manifest_sha256": "6c1696ce686a4a3fa9844180f3450ec2509a06b0ab89ab599c90d3c946753088"
+        },
+        "sova": {
+          "mixed": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 2192,
+            "deletions": 475,
+            "insertions": 188,
+            "hypothesis_words": 13456,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 2855,
+            "wer_percent": 20.774212326275194
+          },
+          "noise": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 1791,
+            "deletions": 325,
+            "insertions": 177,
+            "hypothesis_words": 13595,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 2293,
+            "wer_percent": 16.68485774576148
+          },
+          "absolute_reduction_pp": 4.089354580513714,
+          "relative_reduction_percent": 19.6847635726795,
+          "manifest_sha256": "cfda5729f00515a155700ce755efda16dbaffa76ebd4f9ac8ff15c1a5f800fe3"
+        }
+      }
+    },
+    "5 dB": {
+      "pooled": {
+        "mixed": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 9904,
+          "deletions": 1952,
+          "insertions": 978,
+          "hypothesis_words": 71545,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 176,
+          "word_errors": 12834,
+          "wer_percent": 17.69743101807802
+        },
+        "noise": {
+          "records": 13387,
+          "reference_words": 72519,
+          "substitutions": 7951,
+          "deletions": 1257,
+          "insertions": 973,
+          "hypothesis_words": 72235,
+          "empty_reference_records": 99,
+          "empty_reference_insertions": 222,
+          "word_errors": 10181,
+          "wer_percent": 14.0390794136709
+        },
+        "absolute_reduction_pp": 3.6583516044071214,
+        "relative_reduction_percent": 20.67165342060153
+      },
+      "domains": {
+        "crowd": {
+          "mixed": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 4721,
+            "deletions": 901,
+            "insertions": 566,
+            "hypothesis_words": 50059,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 176,
+            "word_errors": 6188,
+            "wer_percent": 12.279239592014923
+          },
+          "noise": {
+            "records": 9994,
+            "reference_words": 50394,
+            "substitutions": 3678,
+            "deletions": 596,
+            "insertions": 540,
+            "hypothesis_words": 50338,
+            "empty_reference_records": 98,
+            "empty_reference_insertions": 222,
+            "word_errors": 4814,
+            "wer_percent": 9.552724530698098
+          },
+          "absolute_reduction_pp": 2.7265150613168245,
+          "relative_reduction_percent": 22.20426632191339,
+          "manifest_sha256": "b0a8e1c0f4190817f7ac2b5c5a0ab17fc7c3aad107bf9d91b013f48c7388b3e3"
+        },
+        "farfield": {
+          "mixed": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 1732,
+            "deletions": 262,
+            "insertions": 159,
+            "hypothesis_words": 8279,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 2153,
+            "wer_percent": 25.685993796230015
+          },
+          "noise": {
+            "records": 1916,
+            "reference_words": 8382,
+            "substitutions": 1556,
+            "deletions": 189,
+            "insertions": 185,
+            "hypothesis_words": 8378,
+            "empty_reference_records": 1,
+            "empty_reference_insertions": 0,
+            "word_errors": 1930,
+            "wer_percent": 23.02553089954665
+          },
+          "absolute_reduction_pp": 2.6604628966833666,
+          "relative_reduction_percent": 10.35764050162563,
+          "manifest_sha256": "9c908095019eb8d465d89f33862ce6980ed0ce2b46ea197641803c429e074b9a"
+        },
+        "sova": {
+          "mixed": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 3451,
+            "deletions": 789,
+            "insertions": 253,
+            "hypothesis_words": 13207,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 4493,
+            "wer_percent": 32.69300734919595
+          },
+          "noise": {
+            "records": 1477,
+            "reference_words": 13743,
+            "substitutions": 2717,
+            "deletions": 472,
+            "insertions": 248,
+            "hypothesis_words": 13519,
+            "empty_reference_records": 0,
+            "empty_reference_insertions": 0,
+            "word_errors": 3437,
+            "wer_percent": 25.009095539547406
+          },
+          "absolute_reduction_pp": 7.683911809648546,
+          "relative_reduction_percent": 23.503227242377026,
+          "manifest_sha256": "ac9b671e22af2da142c792c758ebfe76cecd0dc52cb06d54c32eeb95e6f7847f"
+        }
+      }
+    }
+  },
+  "files_verified": 24,
+  "predictions_verified": 107096
+}

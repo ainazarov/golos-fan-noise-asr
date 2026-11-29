@@ -37,17 +37,26 @@ class BenchmarkChecks(Callback):
     def __init__(self, warmup):
         self.warmup = warmup
         self.timings = []
+        self.batch_timings = []
         self.losses = []
         self.gradients_checked = False
         self.parameters_changed = False
-        self.previous = None
+        self.pending_batch_timings = []
+        self.seen_batches = 0
+
+    @staticmethod
+    def synchronize(module):
+        if module.device.type == "cuda":
+            torch.cuda.synchronize(module.device)
 
     def on_train_start(self, trainer, module):
         self.parameter = next(module.encoder.parameters())
         self.initial_parameter = self.parameter.detach().clone()
-        torch.cuda.synchronize()
-        torch.cuda.reset_peak_memory_stats()
-        self.previous = time.perf_counter()
+        self.synchronize(module)
+        if module.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(module.device)
+        self.previous_batch = self.previous_update = time.perf_counter()
+        self.last_step = int(trainer.global_step)
 
     def on_before_optimizer_step(self, trainer, module, optimizer):
         if not self.gradients_checked or trainer.global_step + 1 == trainer.max_steps:
@@ -63,18 +72,27 @@ class BenchmarkChecks(Callback):
     def on_train_batch_end(self, trainer, module, outputs, batch, batch_idx):
         loss = outputs["loss"] if isinstance(outputs, dict) else outputs
         if loss is not None:
-            value = float(loss.detach().cpu())
+            value = float(loss.detach().cpu()) * int(trainer.accumulate_grad_batches)
             if not math.isfinite(value):
                 raise RuntimeError("Non-finite training loss")
             self.losses.append(value)
-        torch.cuda.synchronize()
+        self.synchronize(module)
         now = time.perf_counter()
+        self.seen_batches += 1
+        self.pending_batch_timings.append(now - self.previous_batch)
+        self.previous_batch = now
         step = int(trainer.global_step)
+        if step == self.last_step:
+            return
+        if step != self.last_step + 1:
+            raise RuntimeError("Benchmark optimizer steps must advance one at a time")
         if step > self.warmup:
-            self.timings.append(now - self.previous)
-        if step == self.warmup:
-            torch.cuda.reset_peak_memory_stats()
-        self.previous = now
+            self.timings.append(now - self.previous_update)
+            self.batch_timings.extend(self.pending_batch_timings)
+        if step == self.warmup and module.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(module.device)
+        self.previous_update, self.last_step = now, step
+        self.pending_batch_timings.clear()
         if step % 20 == 0:
             print(json.dumps({"benchmark_step": step, "loss": self.losses[-1]}), flush=True)
 
@@ -168,7 +186,8 @@ class TrainingProgress(Callback):
             sampled = scalar_metrics({"train_loss": loss})
             if sampled.get("train_loss") is None:
                 raise FloatingPointError(f"Non-finite training loss at optimizer step {step}")
-            metrics.update(sampled)
+            # Lightning returns the loss divided by the accumulation factor.
+            metrics.setdefault("train_loss", sampled["train_loss"] * int(getattr(trainer, "accumulate_grad_batches", 1)))
         def first(*names):
             return next((metrics[name] for name in names if name in metrics), None)
         gpu = module.device.type == "cuda"
@@ -228,12 +247,26 @@ def runtime_metadata(root):
             "cpu_count": os.cpu_count(), "torch_num_threads": torch.get_num_threads()}
 
 
-def stress_manifest(root):
-    """Read metadata only; create one batch of the longest training recordings."""
+def stress_manifest(root, train_config, accumulation, phase):
+    """Exercise separate batches with the longest audio and longest transcripts."""
     import heapq
-    rows = (json.loads(line) for line in (root / "data" / "train.jsonl").open())
-    selected = heapq.nlargest(16, rows, key=lambda r: (r["duration"], len(r["text"]), r["id"]))
-    path = root / "data" / "benchmark_stress.jsonl"
+    source = Path(train_config.manifest_filepath)
+    batch_size = int(train_config.batch_size)
+    minimum, maximum = float(train_config.min_duration), float(train_config.max_duration)
+
+    def eligible():
+        with source.open(encoding="utf-8") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if minimum <= float(row["duration"]) <= maximum:
+                    yield row
+
+    longest_audio = heapq.nlargest(batch_size, eligible(), key=lambda r: (r["duration"], len(r["text"])))
+    longest_text = heapq.nlargest(batch_size, eligible(), key=lambda r: (len(r["text"]), r["duration"]))
+    if len(longest_audio) < batch_size:
+        raise ValueError("Stress test requires at least one full eligible batch")
+    selected = longest_audio * accumulation + longest_text * accumulation
+    path = root / "data" / f"benchmark_stress_{phase}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in selected), encoding="utf-8")
     return path
 
@@ -242,6 +275,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--phase", required=True, choices=["benchmark", "baseline", "mixed", "noise"])
     ap.add_argument("--benchmark-kind", choices=["clean", "noise", "stress"], default="clean")
+    ap.add_argument("--benchmark-phase", choices=["baseline", "mixed", "noise"],
+                    help="Use this phase's data, augmentation, batch size and optimizer configuration")
     ap.add_argument("--steps", type=int, default=110)
     ap.add_argument("--warmup", type=int, default=10)
     ap.add_argument("--output-root", type=Path, default=Path(__file__).resolve().parent)
@@ -265,23 +300,20 @@ def main():
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is required")
     register_fan_noise()
-    config_phase = "noise" if benchmark and args.benchmark_kind == "noise" else ("baseline" if benchmark else args.phase)
+    config_phase = (args.benchmark_phase or ("noise" if args.benchmark_kind == "noise" else "baseline")) if benchmark else args.phase
     cfg = OmegaConf.load(root / "configs" / (config_phase + ".yaml"))
     pl.seed_everything(int(cfg.seed), workers=True)
     callback = BenchmarkChecks(args.warmup if args.benchmark_kind != "stress" else 0) if benchmark else None
     if benchmark:
         with open_dict(cfg):
-            path = stress_manifest(root) if args.benchmark_kind == "stress" else root / "data" / "benchmark_train.jsonl"
-            cfg.model.train_ds.manifest_filepath = str(path)
+            accumulation = int(cfg.trainer.get("accumulate_grad_batches", 1))
+            if args.benchmark_kind == "stress":
+                cfg.model.train_ds.manifest_filepath = str(stress_manifest(root, cfg.model.train_ds, accumulation, config_phase))
             cfg.model.train_ds.shuffle = args.benchmark_kind != "stress"
-            cfg.model.validation_ds.manifest_filepath = str(root / "data" / "benchmark_val_selection.jsonl")
-            if not Path(cfg.model.validation_ds.manifest_filepath).exists():
-                cfg.model.validation_ds.manifest_filepath = str(root / "data" / "benchmark_val.jsonl")
-            cfg.model.optim.lr = 0.0003
-            cfg.model.optim.sched.warmup_steps = 10 if args.benchmark_kind != "stress" else 0
+            cfg.model.optim.sched.warmup_steps = min(10, args.steps - 1) if args.benchmark_kind != "stress" else 0
             cfg.trainer.max_epochs = 1
-            cfg.trainer.max_steps = 1 if args.benchmark_kind == "stress" else args.steps
-            cfg.trainer.limit_train_batches = cfg.trainer.max_steps
+            cfg.trainer.max_steps = 2 if args.benchmark_kind == "stress" else args.steps
+            cfg.trainer.limit_train_batches = cfg.trainer.max_steps * accumulation
             cfg.trainer.limit_val_batches = 0
     tokenizer_sha256 = file_sha256(root / "tokenizer112/tokenizer.model")
     config_sha256 = configuration_sha256(OmegaConf.to_container(cfg, resolve=True))
@@ -293,7 +325,7 @@ def main():
                                      phase=args.phase, config_sha256=config_sha256)
         del state
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_name = f"benchmark_{args.benchmark_kind}_{stamp}" if benchmark else f"{args.phase}_{stamp}"
+    run_name = f"benchmark_{config_phase}_{args.benchmark_kind}_{stamp}" if benchmark else f"{args.phase}_{stamp}"
     if args.resume:
         run_dir = resume_run_directory(args.resume, root)
     else:
@@ -337,6 +369,10 @@ def main():
                 "optimizer_policy": "restore optimizer and scheduler state" if args.resume else
                                     "fresh optimizer and scheduler for this stage",
                 "max_epochs": int(cfg.trainer.max_epochs),
+                "batch_size": int(cfg.model.train_ds.batch_size),
+                "accumulate_grad_batches": int(cfg.trainer.get("accumulate_grad_batches", 1)),
+                "effective_batch_size": int(cfg.model.train_ds.batch_size) * int(cfg.trainer.get("accumulate_grad_batches", 1)),
+                "max_duration": float(cfg.model.train_ds.max_duration),
                 "mel_bins": int(cfg.model.preprocessor.features)}
     metadata_name = f"resume_metadata_{stamp}.json" if args.resume else "run_metadata.json"
     (run_dir / metadata_name).write_text(json.dumps(metadata, indent=2), encoding="utf-8")
@@ -365,10 +401,17 @@ def main():
                 raise RuntimeError(f"Missing/non-finite validation metric: {name}")
         timings = sorted(callback.timings)
         report = {
-            "status": "passed", "benchmark_kind": args.benchmark_kind,
+            "status": "passed", "benchmark_kind": args.benchmark_kind, "phase": config_phase,
             "created_utc": datetime.now(timezone.utc).isoformat(), "run_dir": str(run_dir),
             "gpu": torch.cuda.get_device_name(0), "torch_version": torch.__version__,
             "precision": cfg.trainer.precision, "batch_size": cfg.model.train_ds.batch_size,
+            "accumulate_grad_batches": int(cfg.trainer.get("accumulate_grad_batches", 1)),
+            "effective_batch_size": metadata["effective_batch_size"],
+            "max_duration": float(cfg.model.train_ds.max_duration),
+            "min_duration": float(cfg.model.train_ds.min_duration),
+            "training_batches": callback.seen_batches,
+            "measured_batches": len(callback.batch_timings),
+            "mean_seconds_per_batch": statistics.mean(callback.batch_timings),
             "vocab_size": model.tokenizer.vocab_size, "optimizer_steps": int(trainer.global_step),
             "warmup_steps_excluded": callback.warmup, "measured_steps": len(timings),
             "mean_seconds_per_step": statistics.mean(timings),
@@ -380,12 +423,13 @@ def main():
             "last_loss": callback.losses[-1], "gradients_finite_nonzero": callback.gradients_checked,
             "encoder_parameters_changed": callback.parameters_changed,
             "validation_batches": 4, "validation_seconds": validation_seconds, "validation_metrics": metrics,
-            "timing_scope": "CUDA-synchronized consecutive batch ends, including loader waiting; excludes first warmup steps",
-            "scheduler_note": "Benchmark-only 10-step LR warmup tests peak LR; production warmup and horizon remain unchanged.",
+            "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+            "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
             "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
             "full_training_started": False, "benchmark_weights_saved": False,
         }
-        out = root / "reports" / f"benchmark_{args.benchmark_kind}.json"
+        report_name = f"benchmark_{config_phase}_{args.benchmark_kind}" if args.benchmark_phase else f"benchmark_{args.benchmark_kind}"
+        out = root / "reports" / (report_name + ".json")
         out.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print(json.dumps(report, indent=2), flush=True)
 

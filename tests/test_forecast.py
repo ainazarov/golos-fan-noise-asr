@@ -51,6 +51,82 @@ class ForecastTests(unittest.TestCase):
             with self.subTest(allowance=allowance), self.assertRaises(ValueError):
                 build_forecast(*self.inputs(), "2026-11-19T16:00:00+03:00", allowance)
 
+    def test_accumulation_counts_partial_final_update_without_doubling_runtime(self):
+        golos, sova, benchmark, configs = self.inputs()
+        for config in configs.values():
+            config["trainer"]["accumulate_grad_batches"] = 2
+        for result in benchmark["results"].values():
+            result["accumulate_grad_batches"] = 2
+            result["mean_seconds_per_batch"] = result["mean_seconds_per_step"]
+            result["mean_seconds_per_step"] *= 2
+        report = build_forecast(golos, sova, benchmark, configs, "2026-11-20T12:00:00+03:00")
+        baseline, mixed = report["stages"]["baseline"], report["stages"]["mixed"]
+        self.assertEqual(baseline["batches_per_epoch"], 2)
+        self.assertEqual(baseline["optimizer_steps_per_epoch"], 1)
+        self.assertEqual(mixed["batches_per_epoch"], 3)
+        self.assertEqual(mixed["optimizer_steps_per_epoch"], 2)
+        self.assertEqual(mixed["effective_batch_size"], 32)
+        self.assertAlmostEqual(report["total_training_only_hours"], 325 / 3600)
+
+    def test_filtered_counts_replace_original_manifest_sizes(self):
+        golos, sova, benchmark, configs = self.inputs()
+        for config in configs.values():
+            config["model"]["train_ds"]["max_duration"] = 10
+        for result in benchmark["results"].values():
+            result["max_duration"] = 10
+        duration_audit = {"max_duration": 10, "splits": {
+            "train": {"recordings": 16, "hours": 0.8},
+            "train_mixed": {"recordings": 17, "hours": 1.4},
+        }}
+        report = build_forecast(golos, sova, benchmark, configs, "2026-11-20T12:00:00+03:00",
+                                duration_audit=duration_audit)
+        self.assertEqual(report["stages"]["baseline"]["steps_per_epoch"], 1)
+        self.assertEqual(report["stages"]["mixed"]["steps_per_epoch"], 2)
+        self.assertEqual(report["stages"]["noise"]["train_recordings"], 17)
+        self.assertEqual(report["stages"]["noise"]["train_hours"], 1.4)
+        self.assertAlmostEqual(report["total_training_only_hours"], (10 * 2 + 25 * 2 * 3 + 5 * 2 * 4) / 3600)
+        with self.assertRaisesRegex(ValueError, "filtered training counts"):
+            build_forecast(golos, sova, benchmark, configs, "2026-11-20T12:00:00+03:00")
+        duration_audit["max_duration"] = 20
+        with self.assertRaisesRegex(ValueError, "duration audit"):
+            build_forecast(golos, sova, benchmark, configs, "2026-11-20T12:00:00+03:00",
+                           duration_audit=duration_audit)
+
+    def test_rejects_stale_benchmark_after_batch_or_accumulation_change(self):
+        for field, value in (("accumulate_grad_batches", 2), ("batch_size", 32)):
+            inputs = self.inputs()
+            config = inputs[3]["baseline"]
+            if field == "batch_size":
+                config["model"]["train_ds"][field] = value
+            else:
+                config["trainer"][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "differs from benchmark"):
+                build_forecast(*inputs, "2026-11-20T12:00:00+03:00")
+
+    def test_rejects_stale_benchmark_duration_even_when_counts_match(self):
+        golos, sova, benchmark, configs = self.inputs()
+        for config in configs.values():
+            config["model"]["train_ds"]["max_duration"] = 10
+        duration_audit = {"max_duration": 10, "splits": {
+            "train": golos["splits"]["train"], "train_mixed": sova["splits"]["train_mixed"],
+        }}
+        for old_cap in (None, 20):
+            benchmark["results"]["golos"]["max_duration"] = old_cap
+            with self.subTest(old_cap=old_cap), self.assertRaisesRegex(ValueError, "maximum duration differs"):
+                build_forecast(golos, sova, benchmark, configs, "2026-11-20T12:00:00+03:00",
+                               duration_audit=duration_audit)
+
+    def test_rejects_invalid_accumulation_and_batch_timing(self):
+        for invalid in (0, -1, True, 1.5):
+            inputs = self.inputs()
+            inputs[3]["baseline"]["trainer"]["accumulate_grad_batches"] = invalid
+            with self.subTest(accumulation=invalid), self.assertRaisesRegex(ValueError, "positive integer"):
+                build_forecast(*inputs, "2026-11-20T12:00:00+03:00")
+        inputs = self.inputs()
+        inputs[2]["results"]["golos"]["mean_seconds_per_batch"] = float("nan")
+        with self.assertRaisesRegex(ValueError, "seconds per batch"):
+            build_forecast(*inputs, "2026-11-20T12:00:00+03:00")
+
 
 if __name__ == "__main__":
     unittest.main()

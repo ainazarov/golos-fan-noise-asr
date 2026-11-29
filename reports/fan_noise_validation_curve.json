@@ -1,0 +1,215 @@
+{
+  "decoder": "TDT",
+  "set": "Golos + Sova development set, clean and fixed 10 dB fan noise",
+  "recordings_per_condition": 3287,
+  "checkpoints": [
+    {
+      "noise_epoch": 0,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/mixed_20261121T233847Z/checkpoints/epoch=24-step=497900.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1691,
+        "wer_pct": 7.373653686826843
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3908,
+        "wer_pct": 17.040945362577943
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 5599,
+        "wer_pct": 12.207299524702394
+      }
+    },
+    {
+      "noise_epoch": 1,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=00-step=19916.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1830,
+        "wer_pct": 7.97976714777831
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3479,
+        "wer_pct": 15.170278637770897
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 5309,
+        "wer_pct": 11.575022892774605
+      }
+    },
+    {
+      "noise_epoch": 2,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=01-step=39832.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1794,
+        "wer_pct": 7.822788121920377
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3340,
+        "wer_pct": 14.564165176819431
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 5134,
+        "wer_pct": 11.193476649369904
+      }
+    },
+    {
+      "noise_epoch": 3,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=02-step=59748.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1774,
+        "wer_pct": 7.735577551999302
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3290,
+        "wer_pct": 14.346138752016744
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 5064,
+        "wer_pct": 11.040858152008024
+      }
+    },
+    {
+      "noise_epoch": 4,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=03-step=79664.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1712,
+        "wer_pct": 7.465224785243971
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3217,
+        "wer_pct": 14.027820171804823
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 4929,
+        "wer_pct": 10.746522478524398
+      }
+    },
+    {
+      "noise_epoch": 5,
+      "checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=04-step=99580.ckpt",
+      "clean": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 1707,
+        "wer_pct": 7.443422142763703
+      },
+      "fan_10db": {
+        "records": 3287,
+        "words": 22933,
+        "errors": 3143,
+        "wer_pct": 13.705141063096848
+      },
+      "pooled": {
+        "records": 6574,
+        "words": 45866,
+        "errors": 4850,
+        "wer_pct": 10.574281602930276
+      }
+    }
+  ],
+  "pointwise_paired_utterance_bootstrap": {
+    "resamples": 5000,
+    "seed": 112,
+    "positive_improvement_means_lower_WER": true,
+    "comparisons": {
+      "0_to_5": {
+        "clean": {
+          "improvement_pp": -0.06976845593685965,
+          "interval_95_pp": [
+            -0.3112035971217703,
+            0.17339438648552247
+          ]
+        },
+        "fan_10db": {
+          "improvement_pp": 3.3358042994810955,
+          "interval_95_pp": [
+            2.874109389450561,
+            3.759702177282216
+          ]
+        },
+        "pooled": {
+          "improvement_pp": 1.6330179217721188,
+          "interval_95_pp": [
+            1.375719465560863,
+            1.8790988517613634
+          ]
+        }
+      },
+      "3_to_5": {
+        "clean": {
+          "improvement_pp": 0.29215540923559935,
+          "interval_95_pp": [
+            0.061824283136236946,
+            0.5277351354781068
+          ]
+        },
+        "fan_10db": {
+          "improvement_pp": 0.6409976889198958,
+          "interval_95_pp": [
+            0.3455660039347784,
+            0.9417004097464756
+          ]
+        },
+        "pooled": {
+          "improvement_pp": 0.4665765490777485,
+          "interval_95_pp": [
+            0.2764785075597589,
+            0.657340284663053
+          ]
+        }
+      },
+      "4_to_5": {
+        "clean": {
+          "improvement_pp": 0.021802642480268197,
+          "interval_95_pp": [
+            -0.14818625286374454,
+            0.19005515781408358
+          ]
+        },
+        "fan_10db": {
+          "improvement_pp": 0.322679108707975,
+          "interval_95_pp": [
+            0.0918360217703239,
+            0.5510947279435686
+          ]
+        },
+        "pooled": {
+          "improvement_pp": 0.17224087559412204,
+          "interval_95_pp": [
+            0.027635552734203036,
+            0.3140431373073643
+          ]
+        }
+      }
+    }
+  }
+}

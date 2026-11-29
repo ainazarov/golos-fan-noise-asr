@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-11-20T09:59:16.790907+00:00",
+  "unit_tests": 75,
+  "unit_tests_passed": true,
+  "benchmarks": {
+    "golos_stress": {
+      "status": "passed",
+      "mean_seconds_per_step": 5.890157251036726,
+      "mean_seconds_per_batch": 2.945078625518363,
+      "peak_allocated_gib": 13.257673740386963,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "max_duration": 10.0
+    },
+    "noise_stress": {
+      "status": "passed",
+      "mean_seconds_per_step": 5.765481974987779,
+      "mean_seconds_per_batch": 2.8827409874938894,
+      "peak_allocated_gib": 13.276110649108887,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "max_duration": 10.0
+    },
+    "golos": {
+      "status": "passed",
+      "mean_seconds_per_step": 0.7895246819071299,
+      "mean_seconds_per_batch": 0.39476234095356494,
+      "peak_allocated_gib": 11.221002101898193,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "max_duration": 10.0
+    },
+    "mixed": {
+      "status": "passed",
+      "mean_seconds_per_step": 0.819445756937084,
+      "mean_seconds_per_batch": 0.409722878468542,
+      "peak_allocated_gib": 11.789366245269775,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "max_duration": 10.0
+    },
+    "mixed_noise": {
+      "status": "passed",
+      "mean_seconds_per_step": 0.8225293970037321,
+      "mean_seconds_per_batch": 0.41126469850186603,
+      "peak_allocated_gib": 11.789366245269775,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "max_duration": 10.0
+    }
+  },
+  "learning_probe": {
+    "status": "passed",
+    "kind": "tiny_training_set_memorization_without_specaugment",
+    "unique_training_recordings": 128,
+    "evaluation_recordings": 16,
+    "evaluation_is_training_data": true,
+    "generalization_test": false,
+    "weights_reused_for_production": false,
+    "optimizer_steps": 200
+  },
+  "learning_probe_final_wer": {
+    "tdt": 0.05454545454545454,
+    "ctc": 0.0
+  },
+  "fresh_training": {
+    "run_dir": "/tf/ai_nazarov/proj1/runs/baseline_20261120T095824Z",
+    "seed": 42,
+    "vocab_size": 112,
+    "mel_bins": 128,
+    "epoch_schedule": [
+      10,
+      25,
+      5
+    ],
+    "batch_size": 32,
+    "accumulate_grad_batches": 2,
+    "max_duration": 10,
+    "init_checkpoint": null,
+    "resume_checkpoint": null,
+    "lock_verified": true
+  },
+  "previous_run_archive": "/tf/ai_nazarov/proj1/assets/archived_runs/stalled_before_recovery_20261120T095813Z",
+  "test_artifacts": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z"
+}

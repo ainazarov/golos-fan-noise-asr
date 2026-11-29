@@ -1,0 +1,338 @@
+{
+  "status": "complete",
+  "created_utc": "2026-11-20T09:35:19.711194+00:00",
+  "mel_bins": 128,
+  "results": {
+    "golos_stress": {
+      "status": "passed",
+      "benchmark_kind": "stress",
+      "phase": "baseline",
+      "created_utc": "2026-11-20T09:36:20.737423+00:00",
+      "run_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z/benchmark/runs/benchmark_baseline_stress_20261120T093601Z",
+      "gpu": "Tesla V100-PCIE-32GB",
+      "torch_version": "2.13.0+cu126",
+      "precision": 32,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "effective_batch_size": 64,
+      "max_duration": 10.0,
+      "min_duration": 0.3,
+      "training_batches": 4,
+      "measured_batches": 4,
+      "mean_seconds_per_batch": 2.945078625518363,
+      "vocab_size": 112,
+      "optimizer_steps": 2,
+      "warmup_steps_excluded": 0,
+      "measured_steps": 2,
+      "mean_seconds_per_step": 5.890157251036726,
+      "median_seconds_per_step": 5.890157251036726,
+      "p90_seconds_per_step": 10.094062241027132,
+      "measured_total_seconds": 11.780314502073452,
+      "initialization_seconds": 1.2900042929686606,
+      "fit_seconds": 14.66952927003149,
+      "peak_allocated_gib": 13.257673740386963,
+      "peak_reserved_gib": 14.13671875,
+      "first_loss": 420.4705505371094,
+      "last_loss": 793.1060791015625,
+      "gradients_finite_nonzero": true,
+      "encoder_parameters_changed": true,
+      "validation_batches": 4,
+      "validation_seconds": 2.7673733660485595,
+      "validation_metrics": {
+        "global_step": 2.0,
+        "val_wer": 1.0,
+        "val_wer_ctc": 1.0
+      },
+      "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+      "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
+      "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
+      "full_training_started": false,
+      "benchmark_weights_saved": false
+    },
+    "noise_stress": {
+      "status": "passed",
+      "benchmark_kind": "stress",
+      "phase": "noise",
+      "created_utc": "2026-11-20T09:37:00.435636+00:00",
+      "run_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z/benchmark/runs/benchmark_noise_stress_20261120T093642Z",
+      "gpu": "Tesla V100-PCIE-32GB",
+      "torch_version": "2.13.0+cu126",
+      "precision": 32,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "effective_batch_size": 64,
+      "max_duration": 10.0,
+      "min_duration": 0.3,
+      "training_batches": 4,
+      "measured_batches": 4,
+      "mean_seconds_per_batch": 2.8827409874938894,
+      "vocab_size": 112,
+      "optimizer_steps": 2,
+      "warmup_steps_excluded": 0,
+      "measured_steps": 2,
+      "mean_seconds_per_step": 5.765481974987779,
+      "median_seconds_per_step": 5.765481974987779,
+      "p90_seconds_per_step": 9.85593242791947,
+      "measured_total_seconds": 11.530963949975558,
+      "initialization_seconds": 1.4586973330006003,
+      "fit_seconds": 14.33993500797078,
+      "peak_allocated_gib": 13.276110649108887,
+      "peak_reserved_gib": 14.0234375,
+      "first_loss": 420.45269775390625,
+      "last_loss": 579.33740234375,
+      "gradients_finite_nonzero": true,
+      "encoder_parameters_changed": true,
+      "validation_batches": 4,
+      "validation_seconds": 2.5691615591058508,
+      "validation_metrics": {
+        "global_step": 2.0,
+        "val_wer": 1.0,
+        "val_wer_ctc": 1.0
+      },
+      "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+      "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
+      "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
+      "full_training_started": false,
+      "benchmark_weights_saved": false
+    },
+    "golos": {
+      "status": "passed",
+      "benchmark_kind": "clean",
+      "phase": "baseline",
+      "created_utc": "2026-11-20T09:42:05.317827+00:00",
+      "run_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z/benchmark/runs/benchmark_baseline_clean_20261120T093714Z",
+      "gpu": "Tesla V100-PCIE-32GB",
+      "torch_version": "2.13.0+cu126",
+      "precision": 32,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "effective_batch_size": 64,
+      "max_duration": 10.0,
+      "min_duration": 0.3,
+      "training_batches": 600,
+      "measured_batches": 540,
+      "mean_seconds_per_batch": 0.39476234095356494,
+      "vocab_size": 112,
+      "optimizer_steps": 300,
+      "warmup_steps_excluded": 30,
+      "measured_steps": 270,
+      "mean_seconds_per_step": 0.7895246819071299,
+      "median_seconds_per_step": 0.7816935135051608,
+      "p90_seconds_per_step": 0.8594681409886107,
+      "measured_total_seconds": 213.17166411492508,
+      "initialization_seconds": 37.74859950796235,
+      "fit_seconds": 248.80674170609564,
+      "peak_allocated_gib": 11.221002101898193,
+      "peak_reserved_gib": 22.875,
+      "first_loss": 170.306884765625,
+      "last_loss": 69.76277160644531,
+      "gradients_finite_nonzero": true,
+      "encoder_parameters_changed": true,
+      "validation_batches": 4,
+      "validation_seconds": 4.094681238057092,
+      "validation_metrics": {
+        "global_step": 300.0,
+        "val_wer": 1.0,
+        "val_wer_ctc": 1.0
+      },
+      "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+      "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
+      "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
+      "full_training_started": false,
+      "benchmark_weights_saved": false
+    },
+    "mixed": {
+      "status": "passed",
+      "benchmark_kind": "clean",
+      "phase": "mixed",
+      "created_utc": "2026-11-20T09:47:29.790921+00:00",
+      "run_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z/benchmark/runs/benchmark_mixed_clean_20261120T094222Z",
+      "gpu": "Tesla V100-PCIE-32GB",
+      "torch_version": "2.13.0+cu126",
+      "precision": 32,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "effective_batch_size": 64,
+      "max_duration": 10.0,
+      "min_duration": 0.3,
+      "training_batches": 600,
+      "measured_batches": 540,
+      "mean_seconds_per_batch": 0.409722878468542,
+      "vocab_size": 112,
+      "optimizer_steps": 300,
+      "warmup_steps_excluded": 30,
+      "measured_steps": 270,
+      "mean_seconds_per_step": 0.819445756937084,
+      "median_seconds_per_step": 0.8178070450085215,
+      "p90_seconds_per_step": 0.8904554829932749,
+      "measured_total_seconds": 221.25035437301267,
+      "initialization_seconds": 44.72187898505945,
+      "fit_seconds": 260.05975153902546,
+      "peak_allocated_gib": 11.789366245269775,
+      "peak_reserved_gib": 20.634765625,
+      "first_loss": 174.62527465820312,
+      "last_loss": 94.18708038330078,
+      "gradients_finite_nonzero": true,
+      "encoder_parameters_changed": true,
+      "validation_batches": 4,
+      "validation_seconds": 2.565085661946796,
+      "validation_metrics": {
+        "global_step": 300.0,
+        "val_wer": 1.0,
+        "val_wer_ctc": 0.9969788789749146
+      },
+      "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+      "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
+      "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
+      "full_training_started": false,
+      "benchmark_weights_saved": false
+    },
+    "mixed_noise": {
+      "status": "passed",
+      "benchmark_kind": "clean",
+      "phase": "noise",
+      "created_utc": "2026-11-20T09:52:55.665694+00:00",
+      "run_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z/benchmark/runs/benchmark_noise_clean_20261120T094747Z",
+      "gpu": "Tesla V100-PCIE-32GB",
+      "torch_version": "2.13.0+cu126",
+      "precision": 32,
+      "batch_size": 32,
+      "accumulate_grad_batches": 2,
+      "effective_batch_size": 64,
+      "max_duration": 10.0,
+      "min_duration": 0.3,
+      "training_batches": 600,
+      "measured_batches": 540,
+      "mean_seconds_per_batch": 0.41126469850186603,
+      "vocab_size": 112,
+      "optimizer_steps": 300,
+      "warmup_steps_excluded": 30,
+      "measured_steps": 270,
+      "mean_seconds_per_step": 0.8225293970037321,
+      "median_seconds_per_step": 0.8191705959616229,
+      "p90_seconds_per_step": 0.8877352059353143,
+      "measured_total_seconds": 222.08293719100766,
+      "initialization_seconds": 44.09248196496628,
+      "fit_seconds": 261.16967898001894,
+      "peak_allocated_gib": 11.789366245269775,
+      "peak_reserved_gib": 20.634765625,
+      "first_loss": 174.54550170898438,
+      "last_loss": 102.69499206542969,
+      "gradients_finite_nonzero": true,
+      "encoder_parameters_changed": true,
+      "validation_batches": 4,
+      "validation_seconds": 2.6006149689201266,
+      "validation_metrics": {
+        "global_step": 300.0,
+        "val_wer": 1.0,
+        "val_wer_ctc": 1.0
+      },
+      "timing_scope": "CUDA-synchronized optimizer-update intervals include all accumulated batches and loader waiting; warmup excludes whole optimizer updates",
+      "scheduler_note": "Benchmark-only short LR warmup tests configured peak LR; production warmup and horizon remain unchanged.",
+      "accuracy_note": "Untrained-model smoke test; WER is not experiment quality.",
+      "full_training_started": false,
+      "benchmark_weights_saved": false
+    }
+  },
+  "suite_dir": "/tf/ai_nazarov/proj1/assets/recovery_20261120T093519Z",
+  "elapsed_seconds": 1186.6792463919846,
+  "unit_tests_passed": true,
+  "duration_audit": {
+    "max_duration": 10,
+    "min_duration": 0.3,
+    "splits": {
+      "train": {
+        "recordings": 1078912,
+        "hours": 1169.8961037152214
+      },
+      "train_sova": {
+        "recordings": 195699,
+        "hours": 256.4760449999782
+      },
+      "train_mixed": {
+        "recordings": 1274611,
+        "hours": 1426.3721487146647
+      }
+    },
+    "source_manifests": {
+      "train": {
+        "path": "/tf/ai_nazarov/proj1/data/train.jsonl",
+        "sha256": "a09a1c954e8164142fbbc665c59c4072ed6c13b84437eb86039ee494a3664915",
+        "recordings": 1091741
+      },
+      "train_sova": {
+        "path": "/tf/ai_nazarov/proj1/data/train_sova.jsonl",
+        "sha256": "7c165ec5548765d4a48132aef69921243f5241f8ea9b91bd7ac8c945ab5cc1be",
+        "recordings": 200147
+      },
+      "train_mixed": {
+        "path": "/tf/ai_nazarov/proj1/data/train_mixed.jsonl",
+        "sha256": "7de6dedd9c8badb3e2382f24919a75f6ccb7bedde757fd973029df3767ef1f04",
+        "recordings": 1291888
+      }
+    }
+  },
+  "learning_probe": {
+    "status": "passed",
+    "created_utc": "2026-11-20T09:55:02.668145+00:00",
+    "kind": "tiny_training_set_memorization_without_specaugment",
+    "unique_training_recordings": 128,
+    "evaluation_recordings": 16,
+    "evaluation_is_training_data": true,
+    "generalization_test": false,
+    "weights_reused_for_production": false,
+    "optimizer_steps": 200,
+    "elapsed_seconds": 109.36915466596838,
+    "first": {
+      "step": 0,
+      "elapsed_seconds": 2.3838736680336297,
+      "rnnt": {
+        "wer": 1.0,
+        "nonempty": 16
+      },
+      "ctc": {
+        "wer": 1.0,
+        "nonempty": 16
+      }
+    },
+    "last": {
+      "step": 200,
+      "elapsed_seconds": 106.88229649001732,
+      "rnnt": {
+        "wer": 0.05454545454545454,
+        "nonempty": 16
+      },
+      "ctc": {
+        "wer": 0.0,
+        "nonempty": 16
+      }
+    },
+    "history": [
+      {
+        "step": 0,
+        "elapsed_seconds": 2.3838736680336297,
+        "rnnt": {
+          "wer": 1.0,
+          "nonempty": 16
+        },
+        "ctc": {
+          "wer": 1.0,
+          "nonempty": 16
+        }
+      },
+      {
+        "step": 200,
+        "elapsed_seconds": 106.88229649001732,
+        "rnnt": {
+          "wer": 0.05454545454545454,
+          "nonempty": 16
+        },
+        "ctc": {
+          "wer": 0.0,
+          "nonempty": 16
+        }
+      }
+    ]
+  },
+  "full_training_started": false
+}
