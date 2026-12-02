@@ -1,0 +1,17 @@
+{
+  "source": "runs/noise_extension_20261128T154946Z/csv/20261128T154946Z/metrics.csv",
+  "epochs": [
+    {
+      "total_epochs": 41,
+      "sample_count": 398,
+      "mean_train_loss": 5.674293641768508,
+      "mean_train_wer_percent": 13.91265794597379
+    },
+    {
+      "total_epochs": 42,
+      "sample_count": 398,
+      "mean_train_loss": 5.785006926586879,
+      "mean_train_wer_percent": 14.376373613374916
+    }
+  ]
+}

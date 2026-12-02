@@ -1,0 +1,28 @@
+{
+  "replicates": 5000,
+  "seed": 112,
+  "unit": "paired utterance within speech corpus",
+  "statistic": "WER general minus expert (percentage points)",
+  "conditions": {
+    "Clean": {
+      "reduction_pp": -0.09928432548711372,
+      "low_pp": -0.22272830544270644,
+      "high_pp": 0.019308084028733633
+    },
+    "20 dB": {
+      "reduction_pp": 0.3323267005888112,
+      "low_pp": 0.19477707378866077,
+      "high_pp": 0.46391784256437957
+    },
+    "10 dB": {
+      "reduction_pp": 1.7705704711868613,
+      "low_pp": 1.5862419355541846,
+      "high_pp": 1.9591009162643693
+    },
+    "5 dB": {
+      "reduction_pp": 3.6914463795694923,
+      "low_pp": 3.445466023802104,
+      "high_pp": 3.938656951111517
+    }
+  }
+}

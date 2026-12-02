@@ -1,0 +1,102 @@
+{
+  "selection": "Illustrative cases selected after scoring. Population metrics include all test recordings.",
+  "audio": "16-bit PCM WAV listening copies, original sample rate. Evaluation used source audio before PCM conversion.",
+  "examples": [
+    {
+      "domain": "sova",
+      "source_id": "sova:0e9a8e06-88cf-4ad8-b3a6-51623763f61d",
+      "case": "Эксперт полностью исправил ошибки общей модели",
+      "reference": "на третьей площадке дверь в комнату была открыта",
+      "duration_seconds": 3.8999375,
+      "original": {
+        "file": "examples/sova_4f9b02469c1548e5_original.wav",
+        "sha256": "dbb172b8dee3c0cd9056fa004f170dc5fd1a30f66477f23f3e6035551d4d7ab7",
+        "source_sha256": "dbb172b8dee3c0cd9056fa004f170dc5fd1a30f66477f23f3e6035551d4d7ab7",
+        "general": "на третьей площадке дверь в комнату была открыта",
+        "expert": "на третьей площадке дверь в комнату была открыта"
+      },
+      "noisy": {
+        "file": "examples/sova_4f9b02469c1548e5_fan_5db.wav",
+        "sha256": "dd7119cae90928b8a6068cb983f437cf434c0cfa99a8ee41030c296c8119b298",
+        "source_sha256": "4cdcca3a8b7ef354c95148a3e525f9a1461fa4b73dd137c8b344c8521ab26b92",
+        "general": "смотреть ей площадки двери в комнату была открыта",
+        "expert": "на третьей площадке дверь в комнату была открыта",
+        "snr_db": 5,
+        "noise_clip": "normal_id_06_00000294.wav",
+        "noise_offset_samples": 87128
+      }
+    },
+    {
+      "domain": "crowd",
+      "source_id": "0024093107d8959643b273bc237c663b",
+      "case": "Эксперт исправил одно слово, но ошибся в окончании другого",
+      "reference": "алиса закажи килограммовый торт графские развалины",
+      "duration_seconds": 5.44,
+      "original": {
+        "file": "examples/crowd_ba43f8da2c4aeca3_original.wav",
+        "sha256": "97a15ab449cf9db500ce90860026eab8f9efa5a1bf15c6cfcd49945f9a16ec03",
+        "source_sha256": "97a15ab449cf9db500ce90860026eab8f9efa5a1bf15c6cfcd49945f9a16ec03",
+        "general": "алиса закажи килограммовый торт графские развалины",
+        "expert": "алиса закажи килограммовый торт графские развалины"
+      },
+      "noisy": {
+        "file": "examples/crowd_ba43f8da2c4aeca3_fan_5db.wav",
+        "sha256": "3bf7ae42f0591304c00e49558c61ab8d32cb9b7cf7e86e7fd0675b5bc8ed1318",
+        "source_sha256": "297e4963d52b70d979f53a55ada83ed12077b8b7b29bace17b83713e73b479bc",
+        "general": "алиса закажи килограммовый торт графский разваливай",
+        "expert": "алиса закажи килограммовый торт графский развалины",
+        "snr_db": 5,
+        "noise_clip": "normal_id_06_00000406.wav",
+        "noise_offset_samples": 28842
+      }
+    },
+    {
+      "domain": "farfield",
+      "source_id": "147d613f689dfe0ee9d29d9163e7b179",
+      "case": "Эксперт вставил лишний предлог, общая модель распознала фразу точно",
+      "reference": "афина когда в русском языке появилось слово космос",
+      "duration_seconds": 4.643875,
+      "original": {
+        "file": "examples/farfield_29f0c67c7062612e_original.wav",
+        "sha256": "19ca32f9d821089ddf6f482e582863dd6444e1921dd8e38ccc6ff3dde1a9f90f",
+        "source_sha256": "c22b93c20417358621180becde74cbe7208b153cd1e72c0efcc571fffc34ba0c",
+        "general": "афина когда в русском языке появилось слово космос",
+        "expert": "афина когда в русском языке появилось слово космос"
+      },
+      "noisy": {
+        "file": "examples/farfield_29f0c67c7062612e_fan_5db.wav",
+        "sha256": "b8f978383a273c2d342b1a86edeb7ce8b2c30c420484d3e20dc09fb89ef5b917",
+        "source_sha256": "cb5383757d57cf6ab8a4774849330d86835e40eb982a9cd0280da1e1fd671af1",
+        "general": "афина когда в русском языке появилось слово космос",
+        "expert": "афина когда в русском языке появилось слово в космос",
+        "snr_db": 5,
+        "noise_clip": "normal_id_06_00000464.wav",
+        "noise_offset_samples": 31767
+      }
+    },
+    {
+      "domain": "crowd",
+      "source_id": "001ce26c07c20eaa0d666b824c6c6924",
+      "case": "Обе модели сохранили точную расшифровку при шуме",
+      "reference": "шестьдесят тысяч тенге сколько будет стоить",
+      "duration_seconds": 4.0,
+      "original": {
+        "file": "examples/crowd_1ad26c777ff19ee2_original.wav",
+        "sha256": "d066239503c4e7406ebeb47423334b5109aa6b30d62046d0338a04e41b4c52f5",
+        "source_sha256": "d066239503c4e7406ebeb47423334b5109aa6b30d62046d0338a04e41b4c52f5",
+        "general": "шестьдесят тысяч тенге сколько будет стоить",
+        "expert": "шестьдесят тысяч тенге сколько будет стоить"
+      },
+      "noisy": {
+        "file": "examples/crowd_1ad26c777ff19ee2_fan_5db.wav",
+        "sha256": "93c7c903da2810b40f50035dff09c08bfcf61a280ed2c3ef8caacfb0e0056374",
+        "source_sha256": "b6e5b98694cb747c5e7efda44fe5673bba502a966978876a96762cf3bc3e6da0",
+        "general": "шестьдесят тысяч тенге сколько будет стоить",
+        "expert": "шестьдесят тысяч тенге сколько будет стоить",
+        "snr_db": 5,
+        "noise_clip": "normal_id_06_00000002.wav",
+        "noise_offset_samples": 99312
+      }
+    }
+  ]
+}

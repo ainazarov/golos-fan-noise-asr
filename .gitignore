@@ -19,12 +19,15 @@ secrets/
 *.pt
 *.pth
 *.wav
+!/examples/*_original.wav
+!/examples/*_fan_5db.wav
 *.flac
 *.mp3
 *.zip
 *.tar
 *.gz
 *.bundle
+/submission_112/
 reports/unit_tests.txt
 reports/training_launch.json
 reports/training_status.json

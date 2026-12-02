@@ -1,0 +1,494 @@
+{
+  "generated_utc": "2026-12-02T15:01:05.455855+00:00",
+  "decoder": "TDT",
+  "epochs": {
+    "general": 35,
+    "expert": 42
+  },
+  "checkpoint_sha256": {
+    "general": "a3f15623b9480bfd850ff6f016f8d938d84f0d4058738612b262db62a20dd50e",
+    "expert": "b472a94775d2a7ed4607c0ef4cf435f0dc1a32d54d0cf1b9e8cd167e84d83853"
+  },
+  "normalization": "lowercase, collapse whitespace; punctuation retained",
+  "accuracy_definition": "fraction of exact normalized utterance matches, including empty references",
+  "evaluation_code_sha256": "fc19da0b837669c8d0d752fbf64a8232074b12c8113912074b6f3b6706427390",
+  "conditions": {
+    "Clean": {
+      "domains": {
+        "crowd": {
+          "manifest_sha256": "12ac3473aa8db0f6a453422e1aa80fd495d6fe66e9258d8cd3068e32a556dfac",
+          "general": {
+            "reference_words": 50394,
+            "substitutions": 1550,
+            "deletions": 232,
+            "insertions": 425,
+            "hypothesis_words": 50587,
+            "records": 9994,
+            "exact_matches": 8524,
+            "empty_references": 98,
+            "word_errors": 2207,
+            "wer_percent": 4.379489621780371,
+            "accuracy_percent": 85.2911747048229
+          },
+          "expert": {
+            "reference_words": 50394,
+            "substitutions": 1567,
+            "deletions": 227,
+            "insertions": 441,
+            "hypothesis_words": 50608,
+            "records": 9994,
+            "exact_matches": 8498,
+            "empty_references": 98,
+            "word_errors": 2235,
+            "wer_percent": 4.435051791879986,
+            "accuracy_percent": 85.0310186111667
+          }
+        },
+        "farfield": {
+          "manifest_sha256": "9c2e6c58bf8abefda0e417d6c7f7b451482fda2ca610ee57249b3356cafde4f7",
+          "general": {
+            "reference_words": 8382,
+            "substitutions": 852,
+            "deletions": 98,
+            "insertions": 90,
+            "hypothesis_words": 8374,
+            "records": 1916,
+            "exact_matches": 1255,
+            "empty_references": 1,
+            "word_errors": 1040,
+            "wer_percent": 12.407539966595085,
+            "accuracy_percent": 65.50104384133611
+          },
+          "expert": {
+            "reference_words": 8382,
+            "substitutions": 857,
+            "deletions": 92,
+            "insertions": 102,
+            "hypothesis_words": 8392,
+            "records": 1916,
+            "exact_matches": 1253,
+            "empty_references": 1,
+            "word_errors": 1051,
+            "wer_percent": 12.53877356239561,
+            "accuracy_percent": 65.39665970772442
+          }
+        },
+        "sova": {
+          "manifest_sha256": "43662b363313d75d34415d166a4867b24a7749afeee44f83b8689796913bb83b",
+          "general": {
+            "reference_words": 13743,
+            "substitutions": 900,
+            "deletions": 202,
+            "insertions": 90,
+            "hypothesis_words": 13631,
+            "records": 1477,
+            "exact_matches": 910,
+            "empty_references": 0,
+            "word_errors": 1192,
+            "wer_percent": 8.673506512406316,
+            "accuracy_percent": 61.611374407582936
+          },
+          "expert": {
+            "reference_words": 13743,
+            "substitutions": 907,
+            "deletions": 209,
+            "insertions": 109,
+            "hypothesis_words": 13643,
+            "records": 1477,
+            "exact_matches": 921,
+            "empty_references": 0,
+            "word_errors": 1225,
+            "wer_percent": 8.913628756457832,
+            "accuracy_percent": 62.35612728503724
+          }
+        }
+      },
+      "pooled": {
+        "general": {
+          "reference_words": 72519,
+          "substitutions": 3302,
+          "deletions": 532,
+          "insertions": 605,
+          "hypothesis_words": 72592,
+          "records": 13387,
+          "exact_matches": 10689,
+          "empty_references": 99,
+          "word_errors": 4439,
+          "wer_percent": 6.12115445607358,
+          "accuracy_percent": 79.84611936953762
+        },
+        "expert": {
+          "reference_words": 72519,
+          "substitutions": 3331,
+          "deletions": 528,
+          "insertions": 652,
+          "hypothesis_words": 72643,
+          "records": 13387,
+          "exact_matches": 10672,
+          "empty_references": 99,
+          "word_errors": 4511,
+          "wer_percent": 6.220438781560694,
+          "accuracy_percent": 79.71913049973855
+        }
+      }
+    },
+    "20 dB": {
+      "domains": {
+        "crowd": {
+          "manifest_sha256": "36d8760007a9d106971dbded822a8e3e293d735a04c1af089b9031126b2b8d31",
+          "general": {
+            "reference_words": 50394,
+            "substitutions": 1782,
+            "deletions": 247,
+            "insertions": 426,
+            "hypothesis_words": 50573,
+            "records": 9994,
+            "exact_matches": 8356,
+            "empty_references": 98,
+            "word_errors": 2455,
+            "wer_percent": 4.871611699805532,
+            "accuracy_percent": 83.61016609965979
+          },
+          "expert": {
+            "reference_words": 50394,
+            "substitutions": 1731,
+            "deletions": 256,
+            "insertions": 420,
+            "hypothesis_words": 50558,
+            "records": 9994,
+            "exact_matches": 8366,
+            "empty_references": 98,
+            "word_errors": 2407,
+            "wer_percent": 4.776362265349049,
+            "accuracy_percent": 83.71022613568141
+          }
+        },
+        "farfield": {
+          "manifest_sha256": "f9f950c1bde81ff9ca46c37e2d445fa2d81190b11935aac71328a4bc7e559e86",
+          "general": {
+            "reference_words": 8382,
+            "substitutions": 917,
+            "deletions": 105,
+            "insertions": 94,
+            "hypothesis_words": 8371,
+            "records": 1916,
+            "exact_matches": 1223,
+            "empty_references": 1,
+            "word_errors": 1116,
+            "wer_percent": 13.314244810307802,
+            "accuracy_percent": 63.83089770354906
+          },
+          "expert": {
+            "reference_words": 8382,
+            "substitutions": 882,
+            "deletions": 94,
+            "insertions": 105,
+            "hypothesis_words": 8393,
+            "records": 1916,
+            "exact_matches": 1234,
+            "empty_references": 1,
+            "word_errors": 1081,
+            "wer_percent": 12.896683369124315,
+            "accuracy_percent": 64.40501043841336
+          }
+        },
+        "sova": {
+          "manifest_sha256": "2990b02cc6b786dc16189721c0418ead591eea9f83698d03af6b76549a6efa9d",
+          "general": {
+            "reference_words": 13743,
+            "substitutions": 1265,
+            "deletions": 277,
+            "insertions": 107,
+            "hypothesis_words": 13573,
+            "records": 1477,
+            "exact_matches": 791,
+            "empty_references": 0,
+            "word_errors": 1649,
+            "wer_percent": 11.998835770937932,
+            "accuracy_percent": 53.55450236966825
+          },
+          "expert": {
+            "reference_words": 13743,
+            "substitutions": 1130,
+            "deletions": 242,
+            "insertions": 119,
+            "hypothesis_words": 13620,
+            "records": 1477,
+            "exact_matches": 841,
+            "empty_references": 0,
+            "word_errors": 1491,
+            "wer_percent": 10.849159572145819,
+            "accuracy_percent": 56.939742721733246
+          }
+        }
+      },
+      "pooled": {
+        "general": {
+          "reference_words": 72519,
+          "substitutions": 3964,
+          "deletions": 629,
+          "insertions": 627,
+          "hypothesis_words": 72517,
+          "records": 13387,
+          "exact_matches": 10370,
+          "empty_references": 99,
+          "word_errors": 5220,
+          "wer_percent": 7.198113597815745,
+          "accuracy_percent": 77.46321057742585
+        },
+        "expert": {
+          "reference_words": 72519,
+          "substitutions": 3743,
+          "deletions": 592,
+          "insertions": 644,
+          "hypothesis_words": 72571,
+          "records": 13387,
+          "exact_matches": 10441,
+          "empty_references": 99,
+          "word_errors": 4979,
+          "wer_percent": 6.865786897226934,
+          "accuracy_percent": 77.99357585717487
+        }
+      }
+    },
+    "10 dB": {
+      "domains": {
+        "crowd": {
+          "manifest_sha256": "72d2d75f152537660e6c12f1fbebdf28dc162d22d31c36ad8d94defcd708e8fa",
+          "general": {
+            "reference_words": 50394,
+            "substitutions": 2849,
+            "deletions": 470,
+            "insertions": 469,
+            "hypothesis_words": 50393,
+            "records": 9994,
+            "exact_matches": 7693,
+            "empty_references": 98,
+            "word_errors": 3788,
+            "wer_percent": 7.516767869190777,
+            "accuracy_percent": 76.97618571142685
+          },
+          "expert": {
+            "reference_words": 50394,
+            "substitutions": 2408,
+            "deletions": 373,
+            "insertions": 475,
+            "hypothesis_words": 50496,
+            "records": 9994,
+            "exact_matches": 7918,
+            "empty_references": 98,
+            "word_errors": 3256,
+            "wer_percent": 6.461086637298091,
+            "accuracy_percent": 79.22753652191315
+          }
+        },
+        "farfield": {
+          "manifest_sha256": "6c1696ce686a4a3fa9844180f3450ec2509a06b0ab89ab599c90d3c946753088",
+          "general": {
+            "reference_words": 8382,
+            "substitutions": 1292,
+            "deletions": 157,
+            "insertions": 135,
+            "hypothesis_words": 8360,
+            "records": 1916,
+            "exact_matches": 1018,
+            "empty_references": 1,
+            "word_errors": 1584,
+            "wer_percent": 18.89763779527559,
+            "accuracy_percent": 53.13152400835073
+          },
+          "expert": {
+            "reference_words": 8382,
+            "substitutions": 1188,
+            "deletions": 110,
+            "insertions": 143,
+            "hypothesis_words": 8415,
+            "records": 1916,
+            "exact_matches": 1061,
+            "empty_references": 1,
+            "word_errors": 1441,
+            "wer_percent": 17.191601049868765,
+            "accuracy_percent": 55.37578288100209
+          }
+        },
+        "sova": {
+          "manifest_sha256": "cfda5729f00515a155700ce755efda16dbaffa76ebd4f9ac8ff15c1a5f800fe3",
+          "general": {
+            "reference_words": 13743,
+            "substitutions": 2192,
+            "deletions": 475,
+            "insertions": 188,
+            "hypothesis_words": 13456,
+            "records": 1477,
+            "exact_matches": 562,
+            "empty_references": 0,
+            "word_errors": 2855,
+            "wer_percent": 20.774212326275194,
+            "accuracy_percent": 38.05010155721056
+          },
+          "expert": {
+            "reference_words": 13743,
+            "substitutions": 1748,
+            "deletions": 330,
+            "insertions": 168,
+            "hypothesis_words": 13581,
+            "records": 1477,
+            "exact_matches": 670,
+            "empty_references": 0,
+            "word_errors": 2246,
+            "wer_percent": 16.342865458779016,
+            "accuracy_percent": 45.36222071767096
+          }
+        }
+      },
+      "pooled": {
+        "general": {
+          "reference_words": 72519,
+          "substitutions": 6333,
+          "deletions": 1102,
+          "insertions": 792,
+          "hypothesis_words": 72209,
+          "records": 13387,
+          "exact_matches": 9273,
+          "empty_references": 99,
+          "word_errors": 8227,
+          "wer_percent": 11.344613135867842,
+          "accuracy_percent": 69.26869350862778
+        },
+        "expert": {
+          "reference_words": 72519,
+          "substitutions": 5344,
+          "deletions": 813,
+          "insertions": 786,
+          "hypothesis_words": 72492,
+          "records": 13387,
+          "exact_matches": 9649,
+          "empty_references": 99,
+          "word_errors": 6943,
+          "wer_percent": 9.57404266468098,
+          "accuracy_percent": 72.07738851124225
+        }
+      }
+    },
+    "5 dB": {
+      "domains": {
+        "crowd": {
+          "manifest_sha256": "b0a8e1c0f4190817f7ac2b5c5a0ab17fc7c3aad107bf9d91b013f48c7388b3e3",
+          "general": {
+            "reference_words": 50394,
+            "substitutions": 4721,
+            "deletions": 901,
+            "insertions": 566,
+            "hypothesis_words": 50059,
+            "records": 9994,
+            "exact_matches": 6661,
+            "empty_references": 98,
+            "word_errors": 6188,
+            "wer_percent": 12.279239592014923,
+            "accuracy_percent": 66.6499899939964
+          },
+          "expert": {
+            "reference_words": 50394,
+            "substitutions": 3678,
+            "deletions": 589,
+            "insertions": 553,
+            "hypothesis_words": 50358,
+            "records": 9994,
+            "exact_matches": 7186,
+            "empty_references": 98,
+            "word_errors": 4820,
+            "wer_percent": 9.56463071000516,
+            "accuracy_percent": 71.90314188513108
+          }
+        },
+        "farfield": {
+          "manifest_sha256": "9c908095019eb8d465d89f33862ce6980ed0ce2b46ea197641803c429e074b9a",
+          "general": {
+            "reference_words": 8382,
+            "substitutions": 1732,
+            "deletions": 262,
+            "insertions": 159,
+            "hypothesis_words": 8279,
+            "records": 1916,
+            "exact_matches": 811,
+            "empty_references": 1,
+            "word_errors": 2153,
+            "wer_percent": 25.685993796230015,
+            "accuracy_percent": 42.32776617954071
+          },
+          "expert": {
+            "reference_words": 8382,
+            "substitutions": 1556,
+            "deletions": 186,
+            "insertions": 181,
+            "hypothesis_words": 8377,
+            "records": 1916,
+            "exact_matches": 895,
+            "empty_references": 1,
+            "word_errors": 1923,
+            "wer_percent": 22.94201861130995,
+            "accuracy_percent": 46.71189979123173
+          }
+        },
+        "sova": {
+          "manifest_sha256": "ac9b671e22af2da142c792c758ebfe76cecd0dc52cb06d54c32eeb95e6f7847f",
+          "general": {
+            "reference_words": 13743,
+            "substitutions": 3451,
+            "deletions": 789,
+            "insertions": 253,
+            "hypothesis_words": 13207,
+            "records": 1477,
+            "exact_matches": 350,
+            "empty_references": 0,
+            "word_errors": 4493,
+            "wer_percent": 32.69300734919595,
+            "accuracy_percent": 23.696682464454977
+          },
+          "expert": {
+            "reference_words": 13743,
+            "substitutions": 2698,
+            "deletions": 482,
+            "insertions": 234,
+            "hypothesis_words": 13495,
+            "records": 1477,
+            "exact_matches": 503,
+            "empty_references": 0,
+            "word_errors": 3414,
+            "wer_percent": 24.841737611875136,
+            "accuracy_percent": 34.055517941773864
+          }
+        }
+      },
+      "pooled": {
+        "general": {
+          "reference_words": 72519,
+          "substitutions": 9904,
+          "deletions": 1952,
+          "insertions": 978,
+          "hypothesis_words": 71545,
+          "records": 13387,
+          "exact_matches": 7822,
+          "empty_references": 99,
+          "word_errors": 12834,
+          "wer_percent": 17.69743101807802,
+          "accuracy_percent": 58.429819974602225
+        },
+        "expert": {
+          "reference_words": 72519,
+          "substitutions": 7932,
+          "deletions": 1257,
+          "insertions": 968,
+          "hypothesis_words": 72230,
+          "records": 13387,
+          "exact_matches": 8584,
+          "empty_references": 99,
+          "word_errors": 10157,
+          "wer_percent": 14.00598463850853,
+          "accuracy_percent": 64.1219093150071
+        }
+      }
+    }
+  },
+  "predictions_verified": 107096
+}

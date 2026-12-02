@@ -1,0 +1,24 @@
+{
+  "model": "models/general_e35.nemo",
+  "overall_epoch": 35,
+  "phase": "mixed",
+  "source_checkpoint": "runs/mixed_20261121T233847Z/checkpoints/epoch=24-step=497900.ckpt",
+  "source_sha256": "a3f15623b9480bfd850ff6f016f8d938d84f0d4058738612b262db62a20dd50e",
+  "bytes": 455587840,
+  "sha256": "627bf15ca9e73df459745e90370569255e357e71a4142e0df97ac61333f04953",
+  "embedded_tokenizer_sha256": {
+    "tokenizer.model": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+    "tokenizer.vocab": "d289940173588b1e2c2f7f5fbcf294e1bd2628228cb98bfdc12aee7b754d23fa",
+    "vocab.txt": "8bfda0812796d4e396b6687934aa48897a10a5dd4fa9c95f23c52bddc46840ce"
+  },
+  "vocabulary_size": 112,
+  "smoke_test": {
+    "record_id": "001ce26c07c20eaa0d666b824c6c6924",
+    "reference": "шестьдесят тысяч тенге сколько будет стоить",
+    "source_prediction": "шестьдесят тысяч тенге сколько будет стоить",
+    "restored_prediction": "шестьдесят тысяч тенге сколько будет стоить",
+    "device": "cpu",
+    "decoder": "TDT",
+    "working_directory": "empty temporary directory"
+  }
+}

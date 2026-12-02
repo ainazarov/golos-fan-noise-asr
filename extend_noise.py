@@ -30,25 +30,43 @@ def main():
     from run_stage import utc_now, write_json
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--control', type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--control', type=Path, help='Use the original supervised run ledger')
+    mode.add_argument('--from-epoch40', type=Path,
+                      help='Replay the two observed extra epochs from a completed project noise checkpoint')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    control = args.control.resolve(strict=True)
+    replay = args.from_epoch40 is not None
+    if replay:
+        source = args.from_epoch40.resolve(strict=True)
+        if source.parent.name != 'checkpoints' or source.parent.parent.parent != root / 'runs':
+            parser.error('Expected the final noise checkpoint under this project’s runs directory')
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        control = root / 'assets' / ('noise_extension_' + stamp)
+        control.mkdir(parents=True, exist_ok=False)
+        write_json(control / 'status.json', {
+            'state': 'starting', 'source_checkpoint': str(source), 'source_sha256': file_sha256(source),
+            'run_dir': str(root / 'runs' / control.name), 'max_extra_epochs': 12,
+            'minimum_two_epoch_gain_pp': 0.15,
+        })
+    else:
+        control = args.control.resolve(strict=True)
     if control.parent != root / 'assets':
         parser.error('Control directory must be under project assets/')
     status_path = control / 'status.json'
     status = json.loads(status_path.read_text())
-    deadline = datetime.fromisoformat(status['deadline_utc']).timestamp()
+    deadline = math.inf if replay else datetime.fromisoformat(status['deadline_utc']).timestamp()
     assert status['state'] == 'starting' and deadline > time.time()
     run = Path(status['run_dir']).resolve()
     assert run.parent == root / 'runs' and run.name.startswith('noise_extension_')
     run.mkdir(exist_ok=False)
     source = Path(status['source_checkpoint']).resolve()
-    pair = json.loads((root / 'reports/paired_test_results.json').read_text())
-    assert source == Path(pair['checkpoints']['noise']['path'])
-    assert file_sha256(source) == status['source_sha256'] == pair['checkpoints']['noise']['sha256']
-    before = json.loads((root / 'reports/fan_noise_validation_curve.json').read_text())['checkpoints'][-1]
-    assert before['checkpoint'] == str(source)
+    if not replay:
+        pair = json.loads((root / 'reports/paired_test_results.json').read_text())
+        assert source == Path(pair['checkpoints']['noise']['path'])
+        assert file_sha256(source) == status['source_sha256'] == pair['checkpoints']['noise']['sha256']
+        before = json.loads((root / 'reports/fan_noise_validation_curve.json').read_text())['checkpoints'][-1]
+        assert before['checkpoint'] == str(source)
     cfg = OmegaConf.load(source.parent.parent / 'resolved_config.yaml')
     with open_dict(cfg):
         cfg.seed = 43
@@ -81,6 +99,8 @@ def main():
             stop = block_stop_reason(scores, status['reference_10db_wer_pct'],
                                      deadline - time.time(), (time.monotonic()-self.start)/len(scores),
                                      status['minimum_two_epoch_gain_pp'])
+            if replay and len(scores) == 2 and not stop:
+                stop = 'completed the two additional epochs in the submitted experiment'
             status.update(last_validation=split.latest, updated_utc=utc_now())
             if stop:
                 status['stop_reason'] = stop
@@ -100,6 +120,8 @@ def main():
     model = EncDecHybridRNNTCTCBPEModel(cfg=cfg.model, trainer=trainer)
     assert model.tokenizer.vocab_size == 112
     weights = torch.load(source, map_location='cpu', weights_only=False)
+    if replay and weights.get('epoch') != 4:
+        raise ValueError('Expected the fifth completed epoch of the noise stage')
     validate_checkpoint_identity(weights.get('proj1'), tokenizer_sha256=identity, phase='noise',
         config_sha256=configuration_sha256(OmegaConf.to_container(
             OmegaConf.load(source.parent.parent/'resolved_config.yaml'), resolve=True)))
@@ -115,10 +137,11 @@ def main():
     ref_trainer = pl.Trainer(devices=1, accelerator='gpu', precision=32, logger=False, callbacks=[ref],
                              enable_checkpointing=False, enable_progress_bar=False, default_root_dir=str(control))
     ref_trainer.validate(model, dataloaders=model.val_dataloader(), verbose=False)
-    for key in ('clean','fan_10db'):
-        a,b = ref.latest[key],before[key]
-        if a['words'] != b['words'] or a['records'] != b['records'] or abs(a['wer_pct']-b['wer_pct']) > 0.1:
-            raise ValueError(f'Epoch-40 reference mismatch for {key}: {a} vs {b}')
+    if not replay:
+        for key in ('clean','fan_10db'):
+            a,b = ref.latest[key],before[key]
+            if a['words'] != b['words'] or a['records'] != b['records'] or abs(a['wer_pct']-b['wer_pct']) > 0.1:
+                raise ValueError(f'Epoch-40 reference mismatch for {key}: {a} vs {b}')
     model.set_trainer(trainer)
     status.update(state='training', trainer_pid=os.getpid(), verified_reference=ref.latest,
                   reference_10db_wer_pct=ref.latest['fan_10db']['wer_pct'], updated_utc=utc_now())

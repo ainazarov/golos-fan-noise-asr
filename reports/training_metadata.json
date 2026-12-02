@@ -1,0 +1,162 @@
+{
+  "baseline": {
+    "phase": "baseline",
+    "seed": 42,
+    "tokenizer_sha256": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+    "config_sha256": "c24a50431cf2b4fa4ef4110beb9840df5cfc7d8dbd2be81573e7b82eb548bdd1",
+    "init_checkpoint": null,
+    "init_checkpoint_sha256": null,
+    "resume_checkpoint": null,
+    "resume_checkpoint_sha256": null,
+    "created_utc": "2026-11-20T09:59:00.563094+00:00",
+    "runtime": {
+      "versions": {
+        "python": "3.11.10",
+        "torch": "2.13.0+cu126",
+        "lightning": "2.4.0",
+        "cuda": "12.6",
+        "cudnn": 91002,
+        "nemo_toolkit": "3.0.0",
+        "sentencepiece": "0.2.0",
+        "torchaudio": "2.11.0+cu126"
+      },
+      "git_commit": "b1c8d3c3de6179b374033b6cb58c726101b86f8c",
+      "gpu": {
+        "name": "Tesla V100-PCIE-32GB",
+        "total_memory_bytes": 34072559616,
+        "compute_capability": [
+          7,
+          0
+        ]
+      },
+      "cpu_count": 32,
+      "torch_num_threads": 32
+    },
+    "optimizer_policy": "fresh optimizer and scheduler for this stage",
+    "max_epochs": 10,
+    "batch_size": 32,
+    "accumulate_grad_batches": 2,
+    "effective_batch_size": 64,
+    "max_duration": 10.0,
+    "mel_bins": 128
+  },
+  "mixed": {
+    "phase": "mixed",
+    "seed": 42,
+    "tokenizer_sha256": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+    "config_sha256": "b9c7aeae2a9939fe16059d243fb6961086c7bde731310c09b3411348eee476dd",
+    "init_checkpoint": "/tf/ai_nazarov/proj1/runs/baseline_20261120T095824Z/checkpoints/epoch=09-step=168580.ckpt",
+    "init_checkpoint_sha256": "8315bac147ed647071dee158f52d5b66030f7219938bcf8029cfd8fd6c69e375",
+    "resume_checkpoint": null,
+    "resume_checkpoint_sha256": null,
+    "created_utc": "2026-11-21T23:39:36.784274+00:00",
+    "runtime": {
+      "versions": {
+        "python": "3.11.10",
+        "torch": "2.13.0+cu126",
+        "lightning": "2.4.0",
+        "cuda": "12.6",
+        "cudnn": 91002,
+        "nemo_toolkit": "3.0.0",
+        "sentencepiece": "0.2.0",
+        "torchaudio": "2.11.0+cu126"
+      },
+      "git_commit": "b1c8d3c3de6179b374033b6cb58c726101b86f8c",
+      "gpu": {
+        "name": "Tesla V100-PCIE-32GB",
+        "total_memory_bytes": 34072559616,
+        "compute_capability": [
+          7,
+          0
+        ]
+      },
+      "cpu_count": 32,
+      "torch_num_threads": 32
+    },
+    "optimizer_policy": "fresh optimizer and scheduler for this stage",
+    "max_epochs": 25,
+    "batch_size": 32,
+    "accumulate_grad_batches": 2,
+    "effective_batch_size": 64,
+    "max_duration": 10.0,
+    "mel_bins": 128
+  },
+  "noise": {
+    "phase": "noise",
+    "seed": 42,
+    "tokenizer_sha256": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+    "config_sha256": "d4f6709b0e5304a2b61b95343bf271323a9bce3749923aeadc7e55b89e6138c1",
+    "init_checkpoint": "/tf/ai_nazarov/proj1/runs/mixed_20261121T233847Z/checkpoints/epoch=24-step=497900.ckpt",
+    "init_checkpoint_sha256": "a3f15623b9480bfd850ff6f016f8d938d84f0d4058738612b262db62a20dd50e",
+    "resume_checkpoint": null,
+    "resume_checkpoint_sha256": null,
+    "created_utc": "2026-11-26T19:35:22.501838+00:00",
+    "runtime": {
+      "versions": {
+        "python": "3.11.10",
+        "torch": "2.13.0+cu126",
+        "lightning": "2.4.0",
+        "cuda": "12.6",
+        "cudnn": 91002,
+        "nemo_toolkit": "3.0.0",
+        "sentencepiece": "0.2.0",
+        "torchaudio": "2.11.0+cu126"
+      },
+      "git_commit": "b1c8d3c3de6179b374033b6cb58c726101b86f8c",
+      "gpu": {
+        "name": "Tesla V100-PCIE-32GB",
+        "total_memory_bytes": 34072559616,
+        "compute_capability": [
+          7,
+          0
+        ]
+      },
+      "cpu_count": 32,
+      "torch_num_threads": 32
+    },
+    "optimizer_policy": "fresh optimizer and scheduler for this stage",
+    "max_epochs": 5,
+    "batch_size": 32,
+    "accumulate_grad_batches": 2,
+    "effective_batch_size": 64,
+    "max_duration": 10.0,
+    "mel_bins": 128
+  },
+  "noise_extension": {
+    "phase": "noise_extension",
+    "init_checkpoint": "/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=04-step=99580.ckpt",
+    "init_checkpoint_sha256": "e877c6e02fb1267b9281f4f2508cc43a281927d43dadc1c9d8164947ccd2f063",
+    "tokenizer_sha256": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+    "config_sha256": "37c083d0e9b98e02114998e5cd09ac3ed44c3623a0bead639723be81ef13ef1d",
+    "seed": 43,
+    "max_epochs": 12,
+    "mel_bins": 128,
+    "batch_size": 32,
+    "accumulate_grad_batches": 2,
+    "created_utc": "2026-11-28T15:50:48.477833+00:00",
+    "runtime": {
+      "versions": {
+        "python": "3.11.10",
+        "torch": "2.13.0+cu126",
+        "lightning": "2.4.0",
+        "cuda": "12.6",
+        "cudnn": 91002,
+        "nemo_toolkit": "3.0.0",
+        "sentencepiece": "0.2.0",
+        "torchaudio": "2.11.0+cu126"
+      },
+      "git_commit": "b1c8d3c3de6179b374033b6cb58c726101b86f8c",
+      "gpu": {
+        "name": "Tesla V100-PCIE-32GB",
+        "total_memory_bytes": 34072559616,
+        "compute_capability": [
+          7,
+          0
+        ]
+      },
+      "cpu_count": 32,
+      "torch_num_threads": 32
+    },
+    "optimizer_policy": "fresh AdamW and cosine schedule"
+  }
+}

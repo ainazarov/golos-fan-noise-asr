@@ -1,0 +1,42 @@
+{
+  "vocab_size": 112,
+  "model_sha256": "b66240e2d5625065b281f7bc210df6d5cbe68a28b9e0611c5542c3d2167192d5",
+  "unknown_id": 0,
+  "example": {
+    "text": "привет мир",
+    "ids": [
+      3,
+      25,
+      90,
+      30,
+      10,
+      84,
+      87
+    ],
+    "pieces": [
+      "▁п",
+      "ри",
+      "в",
+      "ет",
+      "▁м",
+      "и",
+      "р"
+    ]
+  },
+  "splits": {
+    "val_original.jsonl": {
+      "utterances": 1831,
+      "words": 9010,
+      "pieces": 38291,
+      "unknown_pieces": 0,
+      "exact_roundtrips": 1831
+    },
+    "val_sova_original.jsonl": {
+      "utterances": 1456,
+      "words": 13923,
+      "pieces": 56850,
+      "unknown_pieces": 0,
+      "exact_roundtrips": 1456
+    }
+  }
+}

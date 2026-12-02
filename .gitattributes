@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.model binary
+*.pdf binary
+*.wav binary

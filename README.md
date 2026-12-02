@@ -1,31 +1,53 @@
 # Fan-Noise Robustness in Russian Speech Recognition
 
 A Russian speech recognizer trained from scratch on Golos, then on Golos and
-Sova, using NVIDIA NeMo's FastConformer hybrid TDT/CTC model. The group shares
-one set of weights and uses tokenizer 112 throughout. The project and saved
-checkpoints are on the training server under `/tf/ai_nazarov/proj1`.
+Sova, using NVIDIA NeMo's FastConformer hybrid TDT/CTC model. The general
+model and its fan-noise expert share the same 112-token vocabulary.
+
+The final HW1 report includes the training curves, held-out scores, and four
+original/noisy audio pairs with transcripts from both models.
+[Executed notebook with audio](HW1_Nazarov_112.ipynb) · [PDF report](HW1_Nazarov_112.pdf)
+
+### Audio examples
+
+The eight mono 16 kHz PCM16 WAVs pair each original test utterance with the
+same speech mixed with fan noise at 5 dB. The notebook compares the reference
+with both models' transcriptions. The example manifest records the utterance
+ID, source corpus, noise clip and offset. [Listen to the examples](examples/) ·
+[Transcripts and source identifiers](reports/examples.json)
+
+Speech comes from the crowd and far-field portions of SberDevices' Golos corpus
+and the course subset of SOVA Dataset. Fan recordings come from MIMII in the
+DCASE 2020 Task 2 development set (Koizumi et al.). We mixed each noisy example
+at the specified SNR and prepared 16-bit listening copies. [Golos and its license](https://github.com/sberdevices/golos#license) ·
+[SOVA Dataset and its CC BY 4.0 terms](https://sova.ai/dataset/) ·
+[DCASE 2020/MIMII dataset and credits](https://zenodo.org/records/3678171) ·
+[Fan recording license, CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Results
 
-**Five epochs of fan-noise fine-tuning reduced held-out word error rate (WER)
-from 17.70% to 14.04% at 5 dB and from 11.34% to 9.70% at 10 dB.** On the
-original audio, WER moved from 6.12% to 6.15%. WER counts substitutions,
-deletions and insertions per reference word. Lower is better.
+**At 5 dB, the fan-noise expert made 2,677 fewer word errors than the general
+model.** Held-out word error rate (WER) fell from 17.70% to 14.01%, and the
+share of utterances transcribed exactly rose from 58.43% to 64.12%. On original
+audio, WER rose from 6.12% to 6.22%. WER counts substitutions, deletions and
+insertions per reference word. Exact accuracy counts whole normalized transcripts
+that match their references.
 
 ### Held-out test results
 
-| Test audio | Epoch 35 · before fan fine-tuning | Epoch 40 · after five fan-noise epochs |
-|---|---:|---:|
-| Original | 6.12% | 6.15% |
-| Fan at 20 dB | 7.20% | 6.87% |
-| Fan at 10 dB | 11.34% | 9.70% |
-| Fan at 5 dB | 17.70% | 14.04% |
+| Test audio | WER · general (35) | WER · epoch 40 | WER · expert (42) | Exact accuracy · general (35) | Exact accuracy · expert (42) |
+|---|---:|---:|---:|---:|---:|
+| Original | 6.12% | 6.15% | 6.22% | 79.85% | 79.72% |
+| Fan at 20 dB | 7.20% | 6.87% | 6.87% | 77.46% | 77.99% |
+| Fan at 10 dB | 11.34% | 9.70% | 9.57% | 69.27% | 72.08% |
+| Fan at 5 dB | 17.70% | 14.04% | 14.01% | 58.43% | 64.12% |
 
-Both checkpoints used TDT decoding on the same 13,387 recordings from Golos
+All three checkpoints used TDT decoding on the same 13,387 recordings from Golos
 crowd, Golos far-field and Sova, with 72,519 reference words per condition.
-At 5 dB the fine-tuned checkpoint made 2,653 fewer word errors. This comparison
-measures the combined effect of five additional epochs and the fan augmentation.
-[Test results by corpus and noise level](reports/paired_test_results.md)
+The general-to-expert comparison includes both seven additional epochs and fan
+augmentation. At 5 dB, the expert's WER reduction was 3.69 percentage points
+(95% paired bootstrap interval 3.45–3.94). [Final test counts by corpus and noise level](reports/paired_35_42.json) ·
+[Paired intervals](reports/paired_intervals.json) · [Epoch 35 and 40 comparison](reports/paired_test_results.md)
 
 ### Checkpoint selection on the development set
 
@@ -40,15 +62,17 @@ development recordings (22,933 reference words), it made 20 fewer errors at
 10 dB and 43 more on original audio than epoch 40. The two extra epochs
 improved noisy WER by 0.087 percentage points. The rule for starting another
 two epochs required at least 0.15 points, so training ended at epoch 42.
-The held-out test comparison above covers epochs 35 and 40 only.
 [Learning curves through epoch 40](reports/training_and_convergence.md) ·
 [Recorded epoch 41 and 42 scores](reports/noise_extension_metrics.jsonl)
 
-The selected weights are saved under the server project root at
+### Models and submission on the training server
 
-```text
-runs/noise_extension_20261128T154946Z/checkpoints/epoch=01-step=39832.ckpt
-```
+| Artifact | Server path |
+|---|---|
+| Submission folder | `/tf/ai_nazarov/proj1/submission_112/` |
+| Complete submission ZIP | `/tf/ai_nazarov/proj1/HW1_Nazarov_112.zip` |
+| General model, epoch 35 | `/tf/ai_nazarov/proj1/submission_112/models/general_e35.nemo` |
+| Fan-noise expert, epoch 42 | `/tf/ai_nazarov/proj1/submission_112/models/expert_e42.nemo` |
 
 ## Experiment
 

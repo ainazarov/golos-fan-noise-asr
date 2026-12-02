@@ -1,6 +1,6 @@
-# Paired fan-noise test results
+# Paired fan-noise test results for epochs 35 and 40
 
-The FastConformer hybrid TDT/CTC model uses tokenizer 112 and 128 mel features. It trained from scratch for 10 epochs on clean Golos and continued for 25 on clean Golos + Sova. The final checkpoint continued for five more epochs with online fan-noise augmentation (50% probability, 5–20 dB SNR).
+The FastConformer hybrid TDT/CTC model uses tokenizer 112 and 128 mel features. It trained from scratch for 10 epochs on clean Golos and continued for 25 on clean Golos + Sova. Five more epochs with online fan-noise augmentation (50% probability, 5–20 dB SNR) produced the epoch-40 checkpoint. The final submission includes the epoch-35 general model and the epoch-42 expert from a subsequent two-epoch continuation. [Final HW1 report](../HW1_Nazarov_112.pdf)
 
 Both checkpoints decoded the same 13,387 held-out recordings per condition using TDT. The test covers 9,994 Golos crowd, 1,916 Golos far-field and 1,477 Sova recordings. At each noise level both checkpoints received identical waveforms. The comparison measures the combined effect of the additional five epochs and their augmentation.
 
@@ -38,7 +38,7 @@ WER pools word errors across recordings and divides by reference words. A positi
 
 SHA-256 `a3f15623b9480bfd850ff6f016f8d938d84f0d4058738612b262db62a20dd50e`
 
-**Final group model**
+**Epoch 40, after five fan-noise epochs**
 
 `/tf/ai_nazarov/proj1/runs/noise_20261126T193432Z/checkpoints/epoch=04-step=99580.ckpt`
 

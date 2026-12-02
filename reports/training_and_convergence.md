@@ -1,6 +1,6 @@
 # Training results and the case for further fine-tuning
 
-The 40-epoch FastConformer run is complete. The clean Golos + Sova stage showed diminishing returns by epoch 25. Fan-noise fine-tuning was still improving recognition at epoch 5. For the course submission, use the final checkpoint. If the goal is a further reduction in fan-noise WER, the curves support a short continuation experiment.
+This report covers the first 40 FastConformer epochs. The clean Golos + Sova stage showed diminishing returns by its 25th epoch. Fan-noise fine-tuning was still improving recognition at its fifth epoch, prompting a further two-epoch experiment. The resulting epoch-42 checkpoint is the submitted fan-noise expert. [Final HW1 report](../HW1_Nazarov_112.pdf)
 
 ## Held-out test results
 
@@ -13,7 +13,7 @@ Both checkpoints used the same 112-token vocabulary, 128-bin mel frontend and TD
 | Fan noise at 10 dB | 11.34% | 9.70% |
 | Fan noise at 5 dB | 17.70% | 14.04% |
 
-The largest gain was at 5 dB, where the final model made 2,653 fewer errors across 72,519 reference words. Clean speech incurred 24 additional errors. These results measure the combined effect of the extra epochs and their augmentation. The [paired test report](paired_test_results.md) gives the per-dataset results, checkpoint paths and SHA-256 hashes.
+The largest gain was at 5 dB, where epoch 40 made 2,653 fewer errors across 72,519 reference words. Clean speech incurred 24 additional errors. These results measure the combined effect of the extra epochs and their augmentation. [Per-dataset results, checkpoint paths and SHA-256 hashes](paired_test_results.md)
 
 ## Where learning slowed
 
@@ -42,4 +42,4 @@ At 10 dB, every saved noisy checkpoint improved on its predecessor. The last epo
 
 ## Training decision
 
-**Keep epoch 40 as the submission checkpoint.** The clean stage was close to flat under its schedule. The noisy curve supports the possibility of another modest gain at 10 dB, with smaller gains than in the first noisy epoch. If additional fan robustness matters, budget **two more noisy epochs, roughly nine V100 hours** at the observed pace. Use a separate continuation from the final weights and specify a new low learning-rate schedule because the original cosine schedule is complete. Evaluate clean and fixed 10 dB development WER after each epoch. Choose any replacement using those development scores, with the clean result as a check on the tradeoff. Keep the existing test results as the record for the 40-epoch model.
+We retained epoch 40 and continued for two noisy epochs with a fresh low learning-rate schedule. The fixed 10 dB development WER fell from 13.705% at epoch 40 to 13.618% at epoch 42. That gain was below the 0.15 percentage points required to start another block. Epoch 42 had the best noisy development score and became the submitted expert. [Recorded continuation scores](noise_extension_metrics.jsonl)
